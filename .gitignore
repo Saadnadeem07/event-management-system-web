@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Generated SQLite database file
+database.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# Logs
+npm-debug.log*
+*.log
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Participants — Event Management System</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="participants">
+  <nav class="navbar">
+    <span class="brand">Event<span>MS</span></span>
+    <a href="/index.html"        data-nav="dashboard">Dashboard</a>
+    <a href="/events.html"       data-nav="events">Events</a>
+    <a href="/participants.html" data-nav="participants">Participants</a>
+    <a href="/admin.html"        data-nav="admin">Admin</a>
+  </nav>
+
+  <main class="container">
+    <h1>Participants</h1>
+    <p class="subtitle">Register participants and link them to an event (INSERT with a foreign key, SELECT with JOIN).</p>
+
+    <div class="card">
+      <form id="participant-form">
+        <div class="form-grid">
+          <div>
+            <label>Name</label>
+            <input name="name" required placeholder="Ali Khan">
+          </div>
+          <div>
+            <label>Event</label>
+            <select id="event-select"></select>
+          </div>
+          <div>
+            <label>Email</label>
+            <input name="email" type="email" placeholder="ali@example.com">
+          </div>
+          <div>
+            <label>Phone</label>
+            <input name="phone" placeholder="0300-1112222">
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit">Register Participant</button>
+        </div>
+        <div id="msg" class="msg"></div>
+      </form>
+    </div>
+
+    <h2 class="section-title">All participants (SELECT … JOIN event)</h2>
+    <div class="card">
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Event</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="participants-body"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <div id="sql-console" class="sql-console">
+    <div class="title">Last SQL executed</div>
+    <code>— interact with the app to see queries here —</code>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/participants.js"></script>
+</body>
+</html>

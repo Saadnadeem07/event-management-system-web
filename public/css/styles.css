@@ -1,0 +1,147 @@
+/* ============================================================
+   Event Management System — styles
+   ============================================================ */
+:root {
+  --bg:        #0f172a;
+  --surface:   #1e293b;
+  --surface-2: #273449;
+  --border:    #334155;
+  --text:      #e2e8f0;
+  --muted:     #94a3b8;
+  --primary:   #6366f1;
+  --primary-2: #818cf8;
+  --danger:    #ef4444;
+  --success:   #22c55e;
+  --radius:    12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  padding-bottom: 140px; /* room for the SQL console */
+}
+
+/* ---- Navbar ---- */
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.navbar .brand {
+  font-weight: 700;
+  font-size: 18px;
+  margin-right: 24px;
+  color: #fff;
+}
+.navbar .brand span { color: var(--primary-2); }
+.navbar a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: background .15s, color .15s;
+}
+.navbar a:hover { background: var(--surface-2); color: var(--text); }
+.navbar a.active { background: var(--primary); color: #fff; }
+
+/* ---- Layout ---- */
+.container { max-width: 1000px; margin: 0 auto; padding: 28px 24px; }
+h1 { font-size: 24px; margin-bottom: 4px; }
+.subtitle { color: var(--muted); margin-bottom: 24px; font-size: 14px; }
+.section-title { font-size: 16px; margin: 28px 0 12px; color: #fff; }
+
+/* ---- Cards / stats ---- */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.stat-card .num { font-size: 32px; font-weight: 700; color: var(--primary-2); }
+.stat-card .label { color: var(--muted); font-size: 14px; margin-top: 4px; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+/* ---- Forms ---- */
+.form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.form-grid .full { grid-column: 1 / -1; }
+label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+input, select, textarea {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 10px 12px;
+  font-size: 14px;
+  font-family: inherit;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--primary); border-color: transparent; }
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  background: var(--primary);
+  color: #fff;
+  transition: filter .15s;
+}
+button:hover { filter: brightness(1.1); }
+button.secondary { background: var(--surface-2); }
+button.danger    { background: var(--danger); }
+button.small     { padding: 6px 12px; font-size: 13px; }
+.actions { margin-top: 14px; display: flex; gap: 10px; }
+
+/* ---- Tables ---- */
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .03em; }
+tr:hover td { background: var(--surface-2); }
+.empty { color: var(--muted); padding: 20px; text-align: center; }
+
+/* ---- Badges / messages ---- */
+.badge { background: var(--surface-2); color: var(--primary-2); padding: 2px 8px; border-radius: 999px; font-size: 12px; }
+.msg { padding: 10px 14px; border-radius: 8px; font-size: 14px; margin-top: 12px; display: none; }
+.msg.show { display: block; }
+.msg.ok   { background: rgba(34,197,94,.15);  color: #86efac; border: 1px solid rgba(34,197,94,.3); }
+.msg.err  { background: rgba(239,68,68,.15);  color: #fca5a5; border: 1px solid rgba(239,68,68,.3); }
+
+/* ---- SQL console (fixed bottom) ---- */
+.sql-console {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: #0b1120;
+  border-top: 1px solid var(--border);
+  padding: 12px 24px;
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+  max-height: 130px;
+  overflow-y: auto;
+}
+.sql-console .title { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
+.sql-console code { color: #7dd3fc; white-space: pre-wrap; display: block; }
+.sql-console .params { color: var(--muted); margin-top: 4px; }
+
+.login-box { max-width: 360px; margin: 40px auto; }

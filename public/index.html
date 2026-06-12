@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Management System</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="dashboard">
+  <nav class="navbar">
+    <span class="brand">Event<span>MS</span></span>
+    <a href="/index.html"        data-nav="dashboard">Dashboard</a>
+    <a href="/events.html"       data-nav="events">Events</a>
+    <a href="/participants.html" data-nav="participants">Participants</a>
+    <a href="/admin.html"        data-nav="admin">Admin</a>
+  </nav>
+
+  <main class="container">
+    <h1>Dashboard</h1>
+    <p class="subtitle">Event Management System — HTML/CSS/JS frontend running raw SQL on SQLite via Express.</p>
+
+    <div class="stats">
+      <div class="stat-card"><div class="num" id="stat-events">–</div><div class="label">Events</div></div>
+      <div class="stat-card"><div class="num" id="stat-participants">–</div><div class="label">Participants</div></div>
+      <div class="stat-card"><div class="num" id="stat-notifications">–</div><div class="label">Notifications</div></div>
+    </div>
+
+    <h2 class="section-title">How it works</h2>
+    <div class="card">
+      <p>Each page sends requests to the Express backend, which runs a <strong>raw SQL query</strong>
+         against the SQLite database. The exact query is shown live in the
+         <strong>SQL console</strong> at the bottom of every page.</p>
+      <div class="actions">
+        <a href="/events.html"><button>Manage Events</button></a>
+        <a href="/participants.html"><button class="secondary">Manage Participants</button></a>
+      </div>
+    </div>
+  </main>
+
+  <div id="sql-console" class="sql-console">
+    <div class="title">Last SQL executed</div>
+    <code>— interact with the app to see queries here —</code>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

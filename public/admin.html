@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login — Event Management System</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="admin">
+  <nav class="navbar">
+    <span class="brand">Event<span>MS</span></span>
+    <a href="/index.html"        data-nav="dashboard">Dashboard</a>
+    <a href="/events.html"       data-nav="events">Events</a>
+    <a href="/participants.html" data-nav="participants">Participants</a>
+    <a href="/admin.html"        data-nav="admin">Admin</a>
+  </nav>
+
+  <main class="container">
+    <div class="card login-box">
+      <h1>Admin Login</h1>
+      <p class="subtitle">Checks credentials with a SELECT … WHERE query.</p>
+      <form id="login-form">
+        <div style="margin-bottom:12px">
+          <label>Username</label>
+          <input name="username" required placeholder="admin">
+        </div>
+        <div style="margin-bottom:12px">
+          <label>Password</label>
+          <input name="password" type="password" required placeholder="admin">
+        </div>
+        <div class="actions">
+          <button type="submit">Log In</button>
+        </div>
+        <div id="msg" class="msg"></div>
+      </form>
+      <p class="subtitle" style="margin-top:16px">Demo credentials: <span class="badge">admin / admin</span></p>
+    </div>
+  </main>
+
+  <div id="sql-console" class="sql-console">
+    <div class="title">Last SQL executed</div>
+    <code>— interact with the app to see queries here —</code>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

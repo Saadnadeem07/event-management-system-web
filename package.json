@@ -1,0 +1,17 @@
+{
+  "name": "event-management-system-web",
+  "version": "1.0.0",
+  "description": "Event Management System — HTML/CSS/JS frontend + Express backend running raw SQL on SQLite",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "init-db": "node db/init.js"
+  },
+  "keywords": ["sql", "sqlite", "express", "crud", "database-project"],
+  "author": "Saad Nadeem",
+  "license": "MIT",
+  "dependencies": {
+    "better-sqlite3": "^11.8.1",
+    "express": "^4.21.2"
+  }
+}

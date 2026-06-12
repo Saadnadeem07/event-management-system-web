@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events — Event Management System</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="events">
+  <nav class="navbar">
+    <span class="brand">Event<span>MS</span></span>
+    <a href="/index.html"        data-nav="dashboard">Dashboard</a>
+    <a href="/events.html"       data-nav="events">Events</a>
+    <a href="/participants.html" data-nav="participants">Participants</a>
+    <a href="/admin.html"        data-nav="admin">Admin</a>
+  </nav>
+
+  <main class="container">
+    <h1>Events</h1>
+    <p class="subtitle">Create, edit, and delete events (INSERT / UPDATE / DELETE).</p>
+
+    <div class="card">
+      <form id="event-form">
+        <input type="hidden" id="event-id">
+        <div class="form-grid">
+          <div class="full">
+            <label>Event name</label>
+            <input name="eventname" required placeholder="Tech Conference 2024">
+          </div>
+          <div>
+            <label>Date</label>
+            <input name="event_date" type="date" required>
+          </div>
+          <div>
+            <label>Time</label>
+            <input name="event_time" placeholder="10:00 AM">
+          </div>
+          <div class="full">
+            <label>Location</label>
+            <input name="location" placeholder="Main Auditorium">
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit" id="submit-btn">Add Event</button>
+          <button type="button" id="cancel-btn" class="secondary" style="display:none">Cancel</button>
+        </div>
+        <div id="msg" class="msg"></div>
+      </form>
+    </div>
+
+    <h2 class="section-title">All events (SELECT)</h2>
+    <div class="card">
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Name</th><th>Date</th><th>Time</th><th>Location</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="events-body"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <div id="sql-console" class="sql-console">
+    <div class="title">Last SQL executed</div>
+    <code>— interact with the app to see queries here —</code>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/events.js"></script>
+</body>
+</html>
